@@ -4,8 +4,8 @@
 **Candidate Name:** Utsav Kumar Singh  
 **Institution:** VIT-AP University  
 **College Roll Number:** 23BCE8802  
-**GitHub Repository:** [REPOSITORY URL]  
-**Target Commit SHA:** [FINAL COMMIT SHA]
+**GitHub Repository:** https://github.com/utsav7978/bondx-yubi-challenge.git 
+**Target Commit SHA:** 7546ed6eff0d7a91c0ae526a6694f70318c861ab
 
 ## 1. Problem Definition
 
