@@ -1,0 +1,1 @@
+package com.bondx.persistence; import org.springframework.data.jpa.repository.JpaRepository; import java.util.UUID; public interface MarketSnapshotRepository extends JpaRepository<MarketSnapshotEntity,UUID>{}

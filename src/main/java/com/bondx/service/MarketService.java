@@ -1,0 +1,7 @@
+package com.bondx.service;
+import com.bondx.api.ApiDtos.*; import com.bondx.engine.MarketCurve; import com.bondx.persistence.*; import com.fasterxml.jackson.databind.ObjectMapper; import org.springframework.stereotype.Service; import org.springframework.transaction.annotation.Transactional; import java.time.*; import java.util.*;
+@Service public class MarketService { private final MarketSnapshotRepository repo; private final ObjectMapper mapper; public MarketService(MarketSnapshotRepository r,ObjectMapper m){repo=r;mapper=m;}
+ @Transactional public MarketView create(MarketRequest r){try{String json=mapper.writeValueAsString(r.nodes()); UUID id=UUID.randomUUID(); MarketSnapshotEntity e=repo.save(new MarketSnapshotEntity(id,r.valuationDate(),OffsetDateTime.now(ZoneOffset.UTC),json,r.description()));return new MarketView(e.getId(),e.getValuationDate(),r.description());}catch(Exception ex){throw new IllegalArgumentException("Unable to serialize curve",ex);}}
+ @Transactional(readOnly=true) public MarketSnapshotEntity get(UUID id){return repo.findById(id).orElseThrow(()->new NoSuchElementException("Market snapshot not found: "+id));}
+ public MarketCurve curve(MarketSnapshotEntity e){try{List<CurveNode> n=mapper.readValue(e.getCurveJson(),mapper.getTypeFactory().constructCollectionType(List.class,CurveNode.class));return new MarketCurve(e.getValuationDate(),n.stream().map(x->new MarketCurve.Node(x.year(),x.zeroRate())).toList());}catch(Exception ex){throw new IllegalArgumentException("Stored market curve is invalid",ex);}}
+}

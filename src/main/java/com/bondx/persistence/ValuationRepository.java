@@ -1,0 +1,1 @@
+package com.bondx.persistence; import org.springframework.data.jpa.repository.JpaRepository; import java.util.*; public interface ValuationRepository extends JpaRepository<ValuationEntity,UUID>{ List<ValuationEntity> findByBondIdOrderByValuationDateDesc(UUID bondId); }

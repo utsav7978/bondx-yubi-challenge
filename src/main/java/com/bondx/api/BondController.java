@@ -1,0 +1,3 @@
+package com.bondx.api;
+import com.bondx.api.ApiDtos.*; import com.bondx.service.BondService; import jakarta.validation.Valid; import org.springframework.web.bind.annotation.*; import java.util.*;
+@RestController @RequestMapping("/api/v1/bonds") public class BondController {private final BondService service;public BondController(BondService s){service=s;} @PostMapping public ApiResponse<BondView> create(@Valid @RequestBody BondRequest r){return ApiResponse.ok(service.create(r));} @GetMapping public ApiResponse<List<BondView>> all(){return ApiResponse.ok(service.all());} @GetMapping("/{id}") public ApiResponse<BondView> get(@PathVariable UUID id){return ApiResponse.ok(BondService.view(service.get(id)));}}

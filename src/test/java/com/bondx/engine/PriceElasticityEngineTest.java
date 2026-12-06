@@ -1,0 +1,3 @@
+package com.bondx.engine;
+import org.junit.jupiter.api.Test; import java.math.*; import static org.junit.jupiter.api.Assertions.*;
+class PriceElasticityEngineTest { @Test void referencePriceReturnsReferenceDemand(){assertEquals(0,new PriceElasticityEngine().estimate(new BigDecimal("100"),new BigDecimal("100"),new BigDecimal("1000"),new BigDecimal("1.5")).compareTo(new BigDecimal("1000")));} @Test void higherPriceReducesDemand(){assertTrue(new PriceElasticityEngine().estimate(new BigDecimal("110"),new BigDecimal("100"),new BigDecimal("1000"),new BigDecimal("1.5")).compareTo(new BigDecimal("1000"))<0);} }

@@ -1,0 +1,9 @@
+package com.bondx.service;
+import com.bondx.api.ApiDtos.*; import com.bondx.domain.*; import com.bondx.persistence.*; import org.springframework.stereotype.Service; import org.springframework.transaction.annotation.Transactional; import java.util.*;
+@Service public class BondService { private final BondRepository repo; public BondService(BondRepository r){repo=r;}
+ @Transactional public BondView create(BondRequest r){Bond b=new Bond(UUID.randomUUID(),r.name(),r.faceValue(),r.couponRate(),r.issueDate(),r.maturityDate(),PaymentFrequency.valueOf(r.frequency()),r.currency(),DayCountConvention.valueOf(r.dayCount()),BusinessDayConvention.valueOf(r.businessDayConvention()),r.firstCouponDate(),r.lastCouponDate()); BondEntity e=new BondEntity(b.id(),b.name(),b.faceValue(),b.couponRate(),b.issueDate(),b.maturityDate(),b.frequency().name(),b.currency(),b.dayCount().name(),b.businessDayConvention().name(),b.firstCouponDate(),b.lastCouponDate());return view(repo.save(e));}
+ @Transactional(readOnly=true) public BondEntity get(UUID id){return repo.findById(id).orElseThrow(()->new NoSuchElementException("Bond not found: "+id));}
+ @Transactional(readOnly=true) public List<BondView> all(){return repo.findAll().stream().map(BondService::view).toList();}
+ public static Bond toDomain(BondEntity e){return new Bond(e.getId(),e.getName(),e.getFaceValue(),e.getCouponRate(),e.getIssueDate(),e.getMaturityDate(),PaymentFrequency.valueOf(e.getFrequency()),e.getCurrency(),DayCountConvention.valueOf(e.getDayCount()),BusinessDayConvention.valueOf(e.getBusinessDayConvention()),e.getFirstCouponDate(),e.getLastCouponDate());}
+ public static BondView view(BondEntity e){return new BondView(e.getId(),e.getName(),e.getFaceValue(),e.getCouponRate(),e.getIssueDate(),e.getMaturityDate(),e.getFrequency(),e.getCurrency(),e.getDayCount(),e.getBusinessDayConvention(),e.getFirstCouponDate(),e.getLastCouponDate());}
+}
